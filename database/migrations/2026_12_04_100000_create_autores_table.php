@@ -6,26 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('authors', function (Blueprint $table) {
+        Schema::create('autores', function (Blueprint $table) {
             $table->id();
-            $table->string('name', length: 100);
-            $table->string('surnames', length: 150);
-            $table->string('nacionality', length: 60)->nullable();
+            $table->string('nombre', 100);
+            $table->string('apellidos', 150);
+            $table->string('nacionalidad', 60)->nullable();
             $table->date('fecha_nacimiento')->nullable();
             $table->timestamps();
+
+            // Ej. 2.3: índice compuesto (autores_apellidos_nombre_index)
+            $table->index(['apellidos', 'nombre']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('authors');
+        Schema::dropIfExists('autores');
     }
 };
