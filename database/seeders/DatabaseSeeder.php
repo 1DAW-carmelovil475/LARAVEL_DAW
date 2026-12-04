@@ -11,7 +11,6 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // El orden importa: libros dependen de autores.
         $this->call([
             GeneroSeeder::class,
             EditorialSeeder::class,
