@@ -2,20 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Database\Factories\AutorFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
+#[Table('autores')]
 class Autor extends Model
 {
-
     use HasFactory;
-    protected $table = 'autores';
 
-    public function libros(): HasMany
-    {
-        return $this->hasMany(Libro::class);
-    }
 }
